@@ -1,0 +1,151 @@
+
+<template>
+    <lightning-card
+        title="SmartSupport - Admin Dashboard"
+        icon-name="standard:dashboard">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Dashboard Heading -->
+            <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                Complaint Overview
+            </h2>
+
+            <!-- Statistics Cards -->
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
+                    <lightning-card title="Total Complaints">
+                        <div class="slds-p-around_medium">
+                            <p class="slds-text-heading_large">{totalCases}</p>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
+                    <lightning-card title="New Complaints">
+                        <div class="slds-p-around_medium">
+                            <p class="slds-text-heading_large">{newCases}</p>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
+                    <lightning-card title="Working Complaints">
+                        <div class="slds-p-around_medium">
+                            <p class="slds-text-heading_large">{workingCases}</p>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
+                    <lightning-card title="Escalated Complaints">
+                        <div class="slds-p-around_medium">
+                            <p class="slds-text-heading_large">{escalatedCases}</p>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
+                    <lightning-card title="Closed Complaints">
+                        <div class="slds-p-around_medium">
+                            <p class="slds-text-heading_large">{closedCases}</p>
+                        </div>
+                    </lightning-card>
+                </div>
+
+            </div>
+
+            <!-- Complaint Status Analytics -->
+            <div class="slds-m-top_large slds-p-around_medium">
+
+                <h2 class="slds-text-heading_medium slds-m-bottom_large">
+                    Complaint Status Analytics
+                </h2>
+
+                <!-- New -->
+                <div class="slds-m-bottom_medium">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span>New</span>
+                        <strong>{newCases}</strong>
+                    </div>
+                    <div class="slds-progress-bar" role="progressbar">
+                        <span
+                            class="slds-progress-bar__value"
+                            style={newBarStyle}>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Working -->
+                <div class="slds-m-bottom_medium">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span>Working</span>
+                        <strong>{workingCases}</strong>
+                    </div>
+                    <div class="slds-progress-bar" role="progressbar">
+                        <span
+                            class="slds-progress-bar__value"
+                            style={workingBarStyle}>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Escalated -->
+                <div class="slds-m-bottom_medium">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span>Escalated</span>
+                        <strong>{escalatedCases}</strong>
+                    </div>
+                    <div class="slds-progress-bar" role="progressbar">
+                        <span
+                            class="slds-progress-bar__value"
+                            style={escalatedBarStyle}>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Closed -->
+                <div class="slds-m-bottom_medium">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span>Closed</span>
+                        <strong>{closedCases}</strong>
+                    </div>
+                    <div class="slds-progress-bar" role="progressbar">
+                        <span
+                            class="slds-progress-bar__value"
+                            style={closedBarStyle}>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Refresh Button -->
+            <lightning-button
+                label="Refresh Dashboard"
+                variant="brand"
+                onclick={loadDashboard}
+                disabled={isLoading}
+                class="slds-m-top_medium">
+            </lightning-button>
+
+            <!-- Recent Complaints -->
+            <div class="slds-m-top_large">
+
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                    Recent Complaints
+                </h2>
+
+                <lightning-datatable
+                    key-field="Id"
+                    data={cases}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,42 @@
+
+# Salesforce CLI and local cache
+.sf/
+.sfdx/
+.localdevserver/
+deploy-options.json
+
+# LWC
+**/lwc/jsconfig.json
+coverage/
+
+# Dependencies
+node_modules/
+
+# Logs and caches
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pmdCache
+.eslintcache
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jwt
+
+# IDE
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
