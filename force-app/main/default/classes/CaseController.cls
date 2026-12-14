@@ -92,4 +92,68 @@ public with sharing class CaseController {
             );
         }
     }
+
+    // Allow an agent to claim a complaint from Support Queue
+   
+// Allow an agent to claim a complaint from Support Queue
+@AuraEnabled
+public static void claimCase(Id caseId) {
+
+    try {
+        if (caseId == null) {
+            throw new AuraHandledException(
+                'Please select a complaint.'
+            );
+        }
+
+        // Lock the Case record to prevent simultaneous claims
+        Case complaint = [
+            SELECT Id, OwnerId, CaseNumber
+            FROM Case
+            WHERE Id = :caseId
+            FOR UPDATE
+        ];
+
+        // Find the Support Queue
+        List<Group> supportQueues = [
+            SELECT Id, DeveloperName
+            FROM Group
+            WHERE Type = 'Queue'
+            AND DeveloperName = 'Support_Queue'
+            LIMIT 1
+        ];
+
+        // Check whether the queue exists
+        if (supportQueues.isEmpty()) {
+            throw new AuraHandledException(
+                'Support Queue not found. Please check its Developer Name.'
+            );
+        }
+
+        Id supportQueueId = supportQueues[0].Id;
+
+        // Check whether the complaint is still available
+        if (complaint.OwnerId != supportQueueId) {
+            throw new AuraHandledException(
+                'This complaint has already been claimed or assigned.'
+            );
+        }
+
+        // Assign complaint to the logged-in agent
+        complaint.OwnerId = UserInfo.getUserId();
+
+        update complaint;
+
+    } catch (AuraHandledException e) {
+        // Preserve the original error message
+        throw e;
+
+    } catch (Exception e) {
+        throw new AuraHandledException(
+            'Unable to claim complaint: ' + e.getMessage()
+        );
+    }
+}
+
+
 }

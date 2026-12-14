@@ -1,3 +1,4 @@
+
 public with sharing class CaseService {
 
     // Find an existing Contact using email
@@ -30,6 +31,7 @@ public with sharing class CaseService {
     }
 
     // Create a new complaint Case
+    // Automatically assign it to Support Queue
     public static Id createCase(
         String customerName,
         String email,
@@ -45,6 +47,15 @@ public with sharing class CaseService {
             phone
         );
 
+        // Find Support Queue
+        Group supportQueue = [
+            SELECT Id
+            FROM Group
+            WHERE Type = 'Queue'
+            AND DeveloperName = 'Support_Queue'
+            LIMIT 1
+        ];
+
         Case newCase = new Case(
             Subject = subject,
             Description = description,
@@ -52,7 +63,8 @@ public with sharing class CaseService {
             Status = 'New',
             Priority = 'Medium',
             Type = complaintType,
-            Origin = origin
+            Origin = origin,
+            OwnerId = supportQueue.Id
         );
 
         insert newCase;

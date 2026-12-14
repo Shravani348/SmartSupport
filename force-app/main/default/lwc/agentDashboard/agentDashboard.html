@@ -1,78 +1,183 @@
 
 <template>
-    <lightning-card title="SmartSupport - Agent Dashboard"
-                    icon-name="standard:case">
+    <div class="dashboard-shell">
 
-        <div class="slds-p-around_medium">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="brand-area">
+                <div class="brand-icon">
+                    <lightning-icon icon-name="utility:cases" size="small" variant="inverse"></lightning-icon>
+                </div>
+                <div>
+                    <h1>SmartSupport</h1>
+                    <p>Customer Support Workspace</p>
+                </div>
+            </div>
 
-            <lightning-input
-                label="Search Complaints"
-                type="search"
-                value={searchKey}
-                onchange={handleSearch}>
-            </lightning-input>
+            <div class="header-actions">
+                <div class="agent-label">
+                    <span class="online-dot"></span>
+                    Agent Workspace
+                </div>
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    alternative-text="Refresh complaints"
+                    title="Refresh"
+                    onclick={loadCases}
+                    disabled={isLoading}>
+                </lightning-button-icon>
+            </div>
+        </header>
 
-            <lightning-combobox
-                class="slds-m-top_medium"
-                label="Select Complaint"
-                value={selectedCaseId}
-                options={caseOptions}
-                onchange={handleCaseSelect}>
-            </lightning-combobox>
+        <!-- Overview -->
+        <section class="overview">
+            <div>
+                <p class="eyebrow">WORKSPACE</p>
+                <h2>Complaint Management</h2>
+                <p class="overview-subtitle">Review, claim and resolve customer complaints.</p>
+            </div>
 
-            <template if:true={showUpdateForm}>
+            <div class="overview-count">
+                <span class="count-number">{caseCount}</span>
+                <span class="count-label">Total Complaints</span>
+            </div>
+        </section>
 
-                <lightning-combobox
-                    class="slds-m-top_medium"
-                    label="Update Status"
-                    value={updatedStatus}
-                    options={updateStatusOptions}
-                    onchange={handleUpdatedStatus}>
-                </lightning-combobox>
+        <!-- Main Layout -->
+        <div class="workspace-grid">
 
-                <lightning-textarea
-                    class="slds-m-top_medium"
-                    label="Resolution Comments"
-                    value={resolutionComments}
-                    onchange={handleResolutionComments}>
-                </lightning-textarea>
-
-                <div class="slds-m-top_medium">
-
-                    <lightning-button
-                        label="Save Changes"
-                        variant="brand"
-                        onclick={handleSave}
-                        disabled={isLoading}>
-                    </lightning-button>
-
-                    <lightning-button
-                        label="Cancel"
-                        class="slds-m-left_small"
-                        onclick={handleCancel}>
-                    </lightning-button>
-
+            <!-- Complaint List -->
+            <section class="panel complaints-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Complaints</h3>
+                        <p>Select a complaint to view its details.</p>
+                    </div>
+                    <span class="record-count">{filteredCount} records</span>
                 </div>
 
-            </template>
-
-            <lightning-button
-                label="Refresh Complaints"
-                class="slds-m-top_large"
-                onclick={loadCases}>
-            </lightning-button>
-
-            <template if:true={hasCases}>
-                <div class="slds-m-top_large">
-                    <lightning-datatable
-                        key-field="Id"
-                        data={filteredCases}
-                        columns={columns}
-                        hide-checkbox-column>
-                    </lightning-datatable>
+                <div class="search-area">
+                    <lightning-input
+                        type="search"
+                        variant="label-hidden"
+                        placeholder="Search complaint number or subject..."
+                        value={searchKey}
+                        onchange={handleSearch}>
+                    </lightning-input>
                 </div>
-            </template>
 
+                <template if:true={hasCases}>
+                    <div class="table-container">
+                        <lightning-datatable
+                            key-field="Id"
+                            data={filteredCases}
+                            columns={columns}
+                            selected-rows={selectedRows}
+                            onrowselection={handleRowSelection}
+                            max-row-selection="1" >
+                        </lightning-datatable>
+                    </div>
+                </template>
+
+                <template if:false={hasCases}>
+                    <div class="empty-state">
+                        <lightning-icon icon-name="utility:search" size="large"></lightning-icon>
+                        <h4>No complaints found</h4>
+                        <p>Try changing your search.</p>
+                    </div>
+                </template>
+            </section>
+
+            <!-- Case Details -->
+            <section class="panel details-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Case Workspace</h3>
+                        <p>Manage the selected complaint.</p>
+                    </div>
+                </div>
+
+                <template if:true={showUpdateForm}>
+                    <div class="selected-case">
+                        <div class="selected-top">
+                            <span class="selected-label">SELECTED COMPLAINT</span>
+                            <span class="case-priority">{selectedCasePriority}</span>
+                        </div>
+                        <h4>{selectedCaseSubject}</h4>
+                        <p>Case #{selectedCaseNumber}</p>
+                    </div>
+
+                    <div class="claim-area">
+                        <div>
+                            <h4>Take ownership</h4>
+                            <p>Assign this complaint to yourself.</p>
+                        </div>
+                        <lightning-button
+                            label="Claim Case"
+                            variant="brand"
+                            icon-name="utility:check"
+                            onclick={handleClaimCase}
+                            disabled={isLoading}>
+                        </lightning-button>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <div class="form-heading">
+                        <h4>Update Complaint</h4>
+                        <span>Edit case information</span>
+                    </div>
+
+                    <lightning-combobox
+                        label="Complaint Status"
+                        value={updatedStatus}
+                        options={updateStatusOptions}
+                        onchange={handleUpdatedStatus}>
+                    </lightning-combobox>
+
+                    <lightning-textarea
+                        class="comments-field"
+                        label="Resolution Comments"
+                        placeholder="Describe the action taken or resolution..."
+                        value={resolutionComments}
+                        onchange={handleResolutionComments}>
+                    </lightning-textarea>
+
+                    <div class="form-actions">
+                        <lightning-button
+                            label="Cancel"
+                            variant="neutral"
+                            onclick={handleCancel}>
+                        </lightning-button>
+                        <lightning-button
+                            label="Save Changes"
+                            variant="brand"
+                            onclick={handleSave}
+                            disabled={isLoading}>
+                        </lightning-button>
+                    </div>
+                </template>
+
+                <template if:false={showUpdateForm}>
+                    <div class="selection-empty">
+                        <div class="empty-icon">
+                            <lightning-icon icon-name="utility:record" size="large"></lightning-icon>
+                        </div>
+                        <h4>Select a complaint</h4>
+                        <p>Choose a complaint from the list to see its details and available actions.</p>
+                    </div>
+                </template>
+            </section>
         </div>
-    </lightning-card>
+
+        <template if:true={isLoading}>
+            <div class="loading-overlay">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <footer class="dashboard-footer">
+            SmartSupport <span>·</span> Customer Complaint Management
+        </footer>
+    </div>
 </template>

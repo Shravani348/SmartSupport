@@ -1,0 +1,383 @@
+
+:host {
+    display: block;
+    width: 100%;
+    color: #172b4d;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-shell {
+    position: relative;
+    min-height: 600px;
+    padding: 22px;
+    background: #f4f7fb;
+}
+
+/* HEADER */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    background: #fff;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.brand-area,
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #2563eb;
+}
+
+.brand-area h1 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #172b4d;
+}
+
+.brand-area p {
+    margin-top: 3px;
+    font-size: 12px;
+    color: #718096;
+}
+
+.agent-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    background: #f0fdf4;
+    color: #15803d;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.online-dot {
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* PAGE OVERVIEW */
+.overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2px 18px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #2563eb;
+    margin-bottom: 5px;
+}
+
+.overview h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #172b4d;
+}
+
+.overview-subtitle {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #718096;
+}
+
+.overview-count {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.count-number {
+    font-size: 27px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.count-label {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #718096;
+}
+
+/* TWO-COLUMN WORKSPACE */
+.workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.85fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.panel {
+    min-width: 0;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.panel-heading h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #172b4d;
+}
+
+.panel-heading p {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #8190a5;
+}
+
+.record-count {
+    padding: 5px 9px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+/* SEARCH AND TABLE */
+.search-area {
+    margin-bottom: 14px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-top: 1px solid #edf1f6;
+}
+
+.empty-state {
+    padding: 55px 15px;
+    text-align: center;
+    color: #8190a5;
+}
+
+.empty-state h4 {
+    margin-top: 12px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+/* SELECTED COMPLAINT */
+.selected-case {
+    padding: 15px;
+    margin-bottom: 17px;
+    background: #f3f7ff;
+    border: 1px solid #dce8ff;
+    border-radius: 9px;
+}
+
+.selected-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.selected-label {
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.case-priority {
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #fff;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.selected-case h4 {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    color: #172b4d;
+}
+
+.selected-case p {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #718096;
+}
+
+/* CLAIM ACTION */
+.claim-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0 15px;
+}
+
+.claim-area h4,
+.form-heading h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #253858;
+}
+
+.claim-area p,
+.form-heading span {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #8190a5;
+}
+
+.form-divider {
+    height: 1px;
+    background: #edf1f6;
+    margin-bottom: 17px;
+}
+
+.form-heading {
+    margin-bottom: 15px;
+}
+
+.comments-field {
+    margin-top: 13px;
+}
+
+/* FORM BUTTONS */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 19px;
+    padding-top: 15px;
+    border-top: 1px solid #edf1f6;
+}
+
+/* EMPTY SELECTION */
+.selection-empty {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 17px;
+    border-radius: 50%;
+    background: #eff6ff;
+}
+
+.selection-empty h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.selection-empty p {
+    max-width: 250px;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #8190a5;
+}
+
+/* LOADING AND FOOTER */
+.loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.dashboard-footer {
+    padding: 18px 4px 2px;
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.dashboard-footer span {
+    padding: 0 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-shell {
+        padding: 10px;
+    }
+
+    .dashboard-header {
+        padding: 13px;
+    }
+
+    .brand-area h1 {
+        font-size: 18px;
+    }
+
+    .agent-label {
+        display: none;
+    }
+
+    .overview h2 {
+        font-size: 19px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .selection-empty {
+        min-height: 220px;
+    }
+}
